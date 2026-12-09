@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Gestión Escolar DANIEL</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Iniciar sesión</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+            <button type="submit">Iniciar sesión</button>
+        </form>
+        <br>
+        <p>¿No tienes cuenta? <a href="{% url 'register' %}">Regístrate aquí</a></p>
+        <a href="{% url 'index' %}">Volver al inicio</a> |
+        <a href="{% url 'horario_list' %}">Ver horarios</a>
+    </div>
+</body>
+</html>

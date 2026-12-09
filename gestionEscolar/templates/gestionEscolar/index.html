@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTracker_LDAG - Organiza tus estudios</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/boxicons.min.css' %}">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+</head>
+<body>
+    <header>
+        <a href="#inicio" class="logo">StudyTracker_LDAG</a>
+        <div class="menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#materias">Materias</a>
+            <a href="#anuncios">Anuncios</a>
+            <a href="#calificaciones">Calificaciones</a>
+            <a href="#contacto">Contacto</a>
+            <a href="{% url 'horario_list' %}">Horarios</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'horario_list' %}">{{ user.username }}</a>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+        </div>
+        <div class="menu2">
+            <a href="#"><i class="bx bxl-instagram-alt"></i></a>
+            <a href="#"><i class="bx bxl-whatsapp"></i></a>
+            <div class="bx bx-menu" id="menu-icon"></div>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio" data-static-img="{% static 'img/' %}">
+        <div class="hero-text">
+            <h5>Optimiza tu tiempo</h5>
+            <h1 id="typed">Tu éxito académico empieza aquí</h1>
+            <p>Ordena todos tus trabajos, tareas y proyectos.<br>No pierdas el control de tus calificaciones.</p>
+            {% if user.is_authenticated %}
+                <a href="{% url 'horario_list' %}" class="btn">Ir a mis horarios</a>
+            {% else %}
+                <a href="{% url 'register' %}" class="btn">Crea tu cuenta</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="columnas" id="materias">
+        <div data-aos="zoom-in-down" class="col-content">
+            <div class="row"><div class="row-img"><img src="{% static 'img/esc.jpg' %}" alt="Gestión de Tareas"></div><h4><a href="#anuncios">Gestión de Tareas</a></h4></div>
+            <div class="row"><div class="row-img"><img src="{% static 'img/img3.jpg' %}" alt="Control de Calificaciones"></div><h4><a href="#calificaciones">Control de Calificaciones</a></h4></div>
+            <div class="row"><div class="row-img"><img src="{% static 'img/libro.jpg' %}" alt="Proyectos en Equipo"></div><h4><a href="{% url 'horario_list' %}">Horarios y Maestros</a></h4></div>
+        </div>
+    </section>
+
+    <section class="info-estudiantil">
+        <div class="info-img" data-aos="fade-right"><img src="{% static 'img/imagen.jpg' %}" alt="Planeación de estudios"></div>
+        <div class="info-text" data-aos="fade-left">
+            <h5>Planifica tu semestre</h5>
+            <h2>Todo en un solo lugar</h2>
+            <p>Encuentra la mejor manera de organizar tus apuntes, adáptalos a tus horarios y asegura buenas entregas sin estrés.</p>
+            <a href="{% url 'horario_list' %}" class="btn">Organizar horarios</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="titulo"><h5>Tu semestre</h5><h2>Materias y módulos</h2></div>
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><article class="categoria-card">
+                    <img class="cat-img" src="{% static 'img/esc.jpg' %}" alt="Materias">
+                    <div class="categoria-info"><h3>Materias y Horarios</h3>
+                        <p>Registra tus materias, profesores y horarios.<br>Mantén a la vista lo que cursas este semestre.</p>
+                        <a href="{% url 'horario_list' %}" class="btn">Ver horarios</a></div></article></div>
+                <div class="swiper-slide"><article class="categoria-card">
+                    <img class="cat-img" src="{% static 'img/img3.jpg' %}" alt="Calificaciones">
+                    <div class="categoria-info"><h3>Calificaciones</h3>
+                        <p>Captura tus parciales y obtén tu promedio al instante.<br>Sabrás si vas aprobando cada materia.</p>
+                        <a href="#calificaciones" class="btn">Ver más</a></div></article></div>
+                <div class="swiper-slide"><article class="categoria-card">
+                    <img class="cat-img" src="{% static 'img/libro.jpg' %}" alt="Anuncios">
+                    <div class="categoria-info"><h3>Anuncios</h3>
+                        <p>Entérate de exámenes, entregas y avisos de la escuela.<br>Filtra por tipo y no pierdas ninguna fecha.</p>
+                        <a href="#anuncios" class="btn">Ver más</a></div></article></div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </section>
+
+    <section class="anuncios" id="anuncios">
+        <div class="titulo" data-aos="fade-up"><h5>Tablón escolar</h5><h2>Anuncios</h2></div>
+        <div class="filtros">
+            <button class="filtro activo" data-filtro="todos">Todos</button>
+            <button class="filtro" data-filtro="examen">Exámenes</button>
+            <button class="filtro" data-filtro="tarea">Tareas</button>
+            <button class="filtro" data-filtro="aviso">Avisos</button>
+        </div>
+        <div class="anuncios-grid">
+            <article class="anuncio examen" data-tipo="examen"><span class="etiqueta">Examen</span><h3>Primer parcial de Matemáticas</h3><p>Temas: álgebra y funciones. Lleva calculadora.</p><small>Viernes · 8:00 am</small></article>
+            <article class="anuncio tarea" data-tipo="tarea"><span class="etiqueta">Tarea</span><h3>Entrega de proyecto de Programación Web</h3><p>Sube tu sitio en un .zip con todas sus carpetas.</p><small>Lunes · 11:59 pm</small></article>
+            <article class="anuncio" data-tipo="aviso"><span class="etiqueta">Aviso</span><h3>Suspensión de clases</h3><p>Habrá junta de profesores; no hay clases por la tarde.</p><small>Miércoles</small></article>
+            <article class="anuncio tarea" data-tipo="tarea"><span class="etiqueta">Tarea</span><h3>Reporte de lectura</h3><p>Resumen de una cuartilla del libro asignado.</p><small>Jueves · en clase</small></article>
+        </div>
+    </section>
+
+    <section id="calificaciones">
+        <div class="titulo" data-aos="fade-up"><h5>Rendimiento</h5><h2>Calculadora de calificaciones</h2></div>
+        <div class="calif-contenido">
+            <form id="form-calif" class="calif-form" novalidate>
+                <label for="materia">Materia</label>
+                <input type="text" id="materia" placeholder="Ej. Matemáticas" required>
+                <div class="fila">
+                    <div><label for="c1">Parcial 1</label><input type="number" id="c1" min="0" max="100" required></div>
+                    <div><label for="c2">Parcial 2</label><input type="number" id="c2" min="0" max="100" required></div>
+                    <div><label for="c3">Parcial 3</label><input type="number" id="c3" min="0" max="100" required></div>
+                </div>
+                <button type="submit" class="btn">Calcular y guardar</button>
+                <p id="resultado" class="resultado" role="status" aria-live="polite"></p>
+            </form>
+            <div>
+                <div class="tabla-wrap"><table>
+                    <thead><tr><th>Materia</th><th>Promedio</th><th>Resultado</th><th></th></tr></thead>
+                    <tbody id="tabla-calif"></tbody>
+                </table></div>
+                <p class="promedio-general" id="promedio-general"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacto-seccion" id="contacto">
+        <div data-aos="fade-up" class="contacto-content">
+            <div class="contacto-info">
+                <h5>¿Hablamos?</h5><h2>Contáctanos</h2>
+                <p>¿Tienes una duda, una sugerencia o quieres colaborar con StudyTracker? Escríbenos y te respondemos lo antes posible.</p>
+                <div class="contacto-redes">
+                    <a href="#"><i class="bx bxl-instagram-alt"></i> Instagram</a>
+                    <a href="#"><i class="bx bxl-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+            <form id="form-contacto" class="contacto-form" novalidate>
+                <label for="c-nombre">Nombre</label>
+                <input type="text" id="c-nombre" name="nombre" placeholder="Tu nombre" required>
+                <label for="c-correo">Correo electrónico</label>
+                <input type="email" id="c-correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+                <label for="c-asunto">Asunto</label>
+                <select id="c-asunto" name="asunto" required>
+                    <option value="">Selecciona un asunto</option>
+                    <option>Duda sobre mis materias</option><option>Reportar un problema</option><option>Sugerencia</option><option>Otro</option>
+                </select>
+                <label for="c-mensaje">Mensaje</label>
+                <textarea id="c-mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+                <button type="submit" class="btn">Enviar mensaje</button>
+                <p id="contacto-estado" class="contacto-estado" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>&copy; 2026 StudyTracker_LDAG · Organiza tus estudios</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/operaciones.js' %}"></script>
+</body>
+</html>
